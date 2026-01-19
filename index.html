@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Globe Bars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .canvas-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        #globeCanvas {
+            display: block;
+        }
+
+        .controls {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 25px;
+            min-width: 280px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #333;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #7c6cff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .control-group input[type="range"]::-webkit-slider-thumb:hover {
+            background: #9d8fff;
+        }
+
+        .control-value {
+            text-align: right;
+            font-size: 13px;
+            color: #7c6cff;
+            margin-top: 5px;
+        }
+
+        .control-group input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #7c6cff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #9d8fff;
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #444;
+        }
+
+        .btn-record {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-record:hover {
+            background: #ff6b7a;
+        }
+
+        .btn-record.recording {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            background: #252525;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #7c6cff;
+        }
+    </style>
+</head>
+<body>
+    <h1>ROTATING GLOBE</h1>
+
+    <div class="container">
+        <div class="canvas-container">
+            <canvas id="globeCanvas" width="500" height="500"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Bar Width</label>
+                <input type="range" id="barWidth" min="2" max="30" value="12">
+                <div class="control-value"><span id="barWidthValue">12</span>px</div>
+            </div>
+
+            <div class="control-group">
+                <label>Bar Spacing</label>
+                <input type="range" id="barSpacing" min="1" max="20" value="4">
+                <div class="control-value"><span id="barSpacingValue">4</span>px</div>
+            </div>
+
+            <div class="control-group">
+                <label>Corner Radius</label>
+                <input type="range" id="cornerRadius" min="0" max="15" value="3">
+                <div class="control-value"><span id="cornerRadiusValue">3</span>px</div>
+            </div>
+
+            <div class="control-group">
+                <label>Rotation Speed</label>
+                <input type="range" id="rotationSpeed" min="1" max="50" value="15">
+                <div class="control-value"><span id="rotationSpeedValue">15</span></div>
+            </div>
+
+            <div class="control-group">
+                <label>Globe Tilt</label>
+                <input type="range" id="globeTilt" min="-45" max="45" value="23">
+                <div class="control-value"><span id="globeTiltValue">23</span>°</div>
+            </div>
+
+            <div class="control-group">
+                <label>Bar Color</label>
+                <input type="color" id="barColor" value="#7c6cff">
+            </div>
+
+            <div class="control-group checkbox-group">
+                <input type="checkbox" id="showOcean" checked>
+                <label style="margin: 0; text-transform: none;">Show ocean bars</label>
+            </div>
+
+            <div class="control-group checkbox-group">
+                <input type="checkbox" id="invertLand" checked>
+                <label style="margin: 0; text-transform: none;">Land as negative space</label>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-secondary" id="pauseBtn">Pause</button>
+                <button class="btn-primary" id="resetBtn">Reset View</button>
+                <button class="btn-record" id="recordBtn">Record Video</button>
+            </div>
+
+            <div class="status" id="status">Ready</div>
+        </div>
+    </div>
+
+    <script src="globe.js"></script>
+</body>
+</html>
