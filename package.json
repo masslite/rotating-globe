@@ -1,0 +1,11 @@
+{
+  "name": "rotating-globe",
+  "version": "1.0.0",
+  "description": "Interactive rotating globe visualization with vertical bars",
+  "scripts": {
+    "serve": "npx serve .",
+    "dev": "npx live-server --port=3000"
+  },
+  "keywords": ["globe", "visualization", "canvas", "animation"],
+  "license": "MIT"
+}

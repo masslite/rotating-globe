@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Globe Bars</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <canvas id="globe-canvas"></canvas>
+        <div class="controls">
+            <h2>Globe Controls</h2>
+
+            <div class="control-group">
+                <label for="bar-width">Bar Width</label>
+                <input type="range" id="bar-width" min="2" max="30" value="8">
+                <span id="bar-width-value">8</span>px
+            </div>
+
+            <div class="control-group">
+                <label for="bar-spacing">Bar Spacing</label>
+                <input type="range" id="bar-spacing" min="0" max="20" value="4">
+                <span id="bar-spacing-value">4</span>px
+            </div>
+
+            <div class="control-group">
+                <label for="bar-rounding">Corner Rounding</label>
+                <input type="range" id="bar-rounding" min="0" max="15" value="4">
+                <span id="bar-rounding-value">4</span>px
+            </div>
+
+            <div class="control-group">
+                <label for="rotation-speed">Rotation Speed</label>
+                <input type="range" id="rotation-speed" min="0" max="100" value="30">
+                <span id="rotation-speed-value">30</span>
+            </div>
+
+            <div class="control-group">
+                <label for="globe-tilt">Globe Tilt</label>
+                <input type="range" id="globe-tilt" min="-45" max="45" value="15">
+                <span id="globe-tilt-value">15</span>&deg;
+            </div>
+
+            <div class="control-group">
+                <label for="bar-color">Bar Color</label>
+                <input type="color" id="bar-color" value="#6366f1">
+            </div>
+
+            <div class="control-group">
+                <label for="bg-color">Background Color</label>
+                <input type="color" id="bg-color" value="#ffffff">
+            </div>
+
+            <div class="button-group">
+                <button id="play-pause">Pause</button>
+                <button id="reset">Reset</button>
+            </div>
+
+            <div class="button-group">
+                <button id="export-frame">Export Frame (PNG)</button>
+                <button id="export-video">Export Video (WebM)</button>
+            </div>
+
+            <div id="export-status" class="export-status"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
